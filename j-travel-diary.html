@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>J-Travel Diary｜日本旅遊情報誌</title>
+<meta name="claude:search" content="日本旅遊情報誌網站，整理東京、京都、大阪的景點與美食靈感。可以依城市篩選、用關鍵字搜尋並收藏喜歡的項目，外觀是和風的米白、藍靛與朱紅配色。類似簡易的旅遊景點收藏清單。">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#F7F1E5;--card:#FFFDF8;--ink:#2B2A33;--sub:#5C5A66;--indigo:#27374D;--red:#B93A32;--line:#E3D8C3;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1C1D24;--card:#262833;--ink:#F1ECE0;--sub:#B9B5C4;--indigo:#9DB4D6;--red:#F08A80;--line:#3A3D4A;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1C1D24;--card:#262833;--ink:#F1ECE0;--sub:#B9B5C4;--indigo:#9DB4D6;--red:#F08A80;--line:#3A3D4A;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:70px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;line-height:1.7}
+h1,h2,h3{font-family:"Noto Serif TC","Hiragino Mincho ProN","PMingLiU",serif;margin:0}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:space-between;padding:10px 20px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+.logo{font-weight:700;color:var(--red);font-size:1.15rem}
+nav a{color:var(--ink);text-decoration:none;margin-right:14px;font-size:.95rem}nav a:hover{color:var(--red)}
+.hero{padding:64px 20px 48px;text-align:center;background:var(--indigo);color:#F7F1E5}
+.hero h1{font-size:clamp(1.9rem,6vw,3rem);margin:8px 0 12px}.hero p{max-width:34em;margin:0 auto 20px}
+.hero small{letter-spacing:.2em;color:#F0C9C4}
+.btn{display:inline-block;background:var(--red);color:#fff;border:0;border-radius:999px;padding:12px 26px;font-size:1rem;text-decoration:none;cursor:pointer}
+main{max-width:1000px;margin:0 auto;padding:0 20px}
+section{padding:48px 0 8px}
+section h2{font-size:1.7rem;border-left:6px solid var(--red);padding-left:12px;margin-bottom:6px}
+.sub{color:var(--sub);margin:0 0 18px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+.tools input{flex:1 1 200px;padding:11px 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font-size:1rem}
+.chip{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:9px 18px;font-size:.95rem;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--indigo);color:var(--bg);border-color:var(--indigo)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:6px}
+.card .meta{color:var(--red);font-size:.85rem;font-weight:700}.card .jp{color:var(--sub);font-size:.9rem}
+.card p{margin:0}.fav{margin-top:auto;align-self:flex-start;border:1px solid var(--red);color:var(--red);background:transparent;border-radius:999px;padding:7px 16px;cursor:pointer;font-size:.9rem}
+.fav[aria-pressed="true"]{background:var(--red);color:#fff}
+.empty{color:var(--sub);padding:20px 0}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.note{background:var(--card);border:1px dashed var(--red);border-radius:12px;padding:14px 18px;margin:28px 0 0}
+footer{text-align:center;color:var(--sub);padding:40px 20px;font-size:.9rem}
+:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+</style>
+</head>
+<body>
+<header><span class="logo">⛩ J-Travel Diary</span>
+<nav aria-label="主選單"><a href="#places">景點與美食</a><a href="#itinerary">行程靈感</a><a href="#tips">旅行提醒</a></nav></header>
+<div class="hero"><small>JAPAN TRAVEL NOTES</small><h1>下一站，去日本</h1><p>整理東京、京都、大阪的景點與美食靈感，把想去的地方收藏起來。</p><a class="btn" href="#places">開始探索</a></div>
+<main>
+<section id="places"><h2>景點與美食</h2><p class="sub">依城市篩選、搜尋名稱，或收藏喜歡的項目。</p>
+<div class="tools"><input id="q" type="search" placeholder="搜尋名稱，例如：清水寺" aria-label="搜尋景點或美食">
+<span id="cities" role="group" aria-label="城市分類"></span>
+<button class="chip" id="onlyfav" aria-pressed="false">只看收藏（<span id="cnt">0</span>）</button></div>
+<div class="grid" id="list"></div><p class="empty" id="empty" hidden>找不到符合的項目，試試其他關鍵字。</p></section>
+<section id="itinerary"><h2>行程靈感</h2><p class="sub">三天兩夜的簡單範例，可依個人需求調整。</p>
+<div class="days"><div class="card"><span class="meta">DAY 1 · 東京</span><h3>古寺與街頭</h3><p>淺草寺 → 拉麵午餐 → 澀谷十字路口</p></div>
+<div class="card"><span class="meta">DAY 2 · 京都</span><h3>朱紅鳥居與古都</h3><p>伏見稻荷大社 → 清水寺 → 抹茶甜點</p></div>
+<div class="card"><span class="meta">DAY 3 · 大阪</span><h3>城市與美食</h3><p>大阪城 → 道頓堀 → 章魚燒</p></div></div></section>
+<section id="tips"><h2>旅行提醒</h2>
+<div class="note">本站內容僅為旅遊靈感。地址、營業時間、票價與交通方式，出發前請至官方網站確認。</div></section>
+</main>
+<footer>⛩ J-Travel Diary · 把喜歡的風景，收藏成旅行日記</footer>
+<script>
+var DATA=[
+{n:"淺草寺",j:"浅草寺",c:"東京",t:"景點",d:"東京歷史悠久的寺院，雷門與仲見世通是熱門的散步路線。"},
+{n:"澀谷十字路口",j:"渋谷スクランブル交差点",c:"東京",t:"景點",d:"知名的大型行人路口，適合感受東京的街頭節奏。"},
+{n:"拉麵",j:"ラーメン",c:"東京",t:"美食",d:"日本代表性的麵食，各地有不同湯頭，可挑一間在地店家品嚐。"},
+{n:"伏見稻荷大社",j:"伏見稲荷大社",c:"京都",t:"景點",d:"以連綿的朱紅色鳥居聞名，適合安排慢慢走的行程。"},
+{n:"清水寺",j:"清水寺",c:"京都",t:"景點",d:"京都代表性的寺院，以懸空的木造舞台聞名。"},
+{n:"抹茶甜點",j:"抹茶スイーツ",c:"京都",t:"美食",d:"京都常見的伴手禮與下午茶選擇，可在逛街途中小憩。"},
+{n:"大阪城",j:"大阪城",c:"大阪",t:"景點",d:"大阪的代表地標，周邊公園適合散步。"},
+{n:"道頓堀",j:"道頓堀",c:"大阪",t:"美食",d:"以霓虹招牌與街頭美食聞名，適合夜間散步。"},
+{n:"章魚燒",j:"たこ焼き",c:"大阪",t:"美食",d:"大阪的經典小吃，邊逛邊吃很方便。"}];
+var favs={},city="全部",only=false;
+try{favs=JSON.parse(localStorage.getItem("jfavs")||"{}")||{}}catch(e){favs={}}
+function save(){try{localStorage.setItem("jfavs",JSON.stringify(favs))}catch(e){}}
+var $=function(i){return document.getElementById(i)};
+["全部","東京","京都","大阪"].forEach(function(c){var b=document.createElement("button");b.className="chip";b.textContent=c;b.setAttribute("aria-pressed",c===city);b.onclick=function(){city=c;[].forEach.call($("cities").children,function(x){x.setAttribute("aria-pressed",x.textContent===c)});render()};$("cities").appendChild(b);$("cities").appendChild(document.createTextNode(" "))});
+$("q").oninput=render;
+$("onlyfav").onclick=function(){only=!only;this.setAttribute("aria-pressed",only);render()};
+function render(){var k=$("q").value.trim().toLowerCase(),box=$("list");box.innerHTML="";var n=0;
+DATA.forEach(function(x){if(city!=="全部"&&x.c!==city)return;if(only&&!favs[x.n])return;if(k&&(x.n+x.j).toLowerCase().indexOf(k)<0)return;n++;
+var d=document.createElement("article");d.className="card";
+d.innerHTML='<span class="meta"></span><h3></h3><span class="jp"></span><p></p>';
+d.children[0].textContent=x.c+" · "+x.t;d.children[1].textContent=x.n;d.children[2].textContent=x.j;d.children[3].textContent=x.d;
+var f=document.createElement("button");f.className="fav";f.setAttribute("aria-pressed",!!favs[x.n]);f.textContent=favs[x.n]?"♥ 已收藏":"♡ 收藏";
+f.onclick=function(){if(favs[x.n])delete favs[x.n];else favs[x.n]=1;save();render()};d.appendChild(f);box.appendChild(d)});
+$("empty").hidden=n>0;$("cnt").textContent=Object.keys(favs).length}
+render();
+</script>
+</body>
+</html>
